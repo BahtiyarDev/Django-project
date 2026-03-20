@@ -1,0 +1,25 @@
+/* cascading style sheet */
+
+body {
+    background-color: black;
+    color: aliceblue;
+}
+
+p {
+    color: red;
+}
+
+#Lorem {
+    color: blue;
+}
+
+.it {
+    font-size: 30px;
+}
+
+.nondec {
+    text-decoration: none;
+    border-width: 1px;
+    border-style: solid;
+    border-color: red;
+}

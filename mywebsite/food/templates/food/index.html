@@ -1,0 +1,48 @@
+{% extends 'food/base.html' %}
+
+<body>
+  <!-- <h1>Hello World!</h1> -->
+  {% block body %}
+  <strong style="font-size: 20px; margin-left: 40px;">Number of food: {{item_count}}
+  </strong>
+  <br>
+  <strong style="font-size: 20px; margin-left: 40px;">Halal food: {{hal_count}}</strong>
+  <br>
+  <strong style="font-size: 20px; margin-left: 40px;">Average price: {{avg}}</strong>
+  <br>
+  <strong style="font-size: 20px; margin-left: 40px;">Items with price greater than 150: {{item_gt150}}</strong>
+  <br>
+  lt50 = {{item_group.lt50}}
+  <br>
+  mid = {{item_group.mid}}
+  <br>
+  gt100 = {{item_group.gt100}}
+  <br>
+
+  {% for item in item_list %}
+  <div class="row">
+
+    <div style="border: 4px solid black;border-radius: 20px;padding: 1px;margin: 15px 20px 0 40px;" class="col-md">
+      <img style="border-radius: 20px; width: 100%;" class="'card" src="{{item.item_img}}" alt="">
+    </div>
+
+    <div style="text-align: end; border: 4px dotted slategray; margin: 15px 0 0 0" class="col-md">
+      <h3>{{item.item_title}}</h3>
+      <h5 style="border-radius: 6px; background: #fff4e6; ">{{item.item_dscr}}</h5>
+      <h6 style="font-size: 30px;">
+        {{item.item_price}}$
+        {%if item.is_disc%}
+        Discount 10%
+        {%endif%}
+        {{item.item_date}}
+
+      </h6>
+    </div>
+    <div style="margin-top: 20px;" class="col-md">
+      <a class='btn btn-primary' href="{%url 'food:detail' item.id%}">Details</a>
+    </div>
+
+  </div>
+  {% endfor %}
+  {% endblock %}
+</body>
